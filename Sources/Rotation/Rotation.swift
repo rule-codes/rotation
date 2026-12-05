@@ -14,9 +14,9 @@ public struct Rotation<let N: Int, Scalar: BinaryFloatingPoint> {
     public struct Plane {
         public let first: Axis<N>
         public let second: Axis<N>
-        public let angle: Radian<Scalar>
+        public let angle: Angle.Radian.Value<Scalar>
 
-        public init(first: Axis<N>, second: Axis<N>, angle: Radian<Scalar>) throws(Error) {
+        public init(first: Axis<N>, second: Axis<N>, angle: Angle.Radian.Value<Scalar>) throws(Error) {
             guard first.underlying >= 0, first.underlying < N,
                 second.underlying >= 0, second.underlying < N
             else { throw .invalidAxis }
@@ -24,7 +24,7 @@ public struct Rotation<let N: Int, Scalar: BinaryFloatingPoint> {
             guard angle.underlying.isFinite else { throw .nonfiniteAngle }
             self.first = first
             self.second = second
-            self.angle = Radian(_unchecked: angle.underlying == 0 ? 0 : angle.underlying)
+            self.angle = Angle.Radian.Value(_unchecked: angle.underlying == 0 ? 0 : angle.underlying)
         }
     }
 }
@@ -61,7 +61,7 @@ extension Rotation: Sendable where Scalar: Sendable {}
             let first = try c.decode(Int.self, forKey: .first)
             let second = try c.decode(Int.self, forKey: .second)
             let angle = try c.decode(Scalar.self, forKey: .angle)
-            do { try self.init(first: Axis(first), second: Axis(second), angle: Radian(_unchecked: angle)) } catch {
+            do { try self.init(first: Axis.init(Ordinal(UInt(bitPattern: first))), second: Axis.init(Ordinal(UInt(bitPattern: second))), angle: Angle.Radian.Value(_unchecked: angle)) } catch {
                 throw DecodingError.dataCorrupted(
                     .init(
                         codingPath: decoder.codingPath,
@@ -83,7 +83,7 @@ extension Rotation.Plane {
     private init(validatedFirst: Axis<N>, second: Axis<N>, angle: Scalar) {
         self.first = validatedFirst
         self.second = second
-        self.angle = Radian(_unchecked: angle == 0 ? 0 : angle)
+        self.angle = Angle.Radian.Value(_unchecked: angle == 0 ? 0 : angle)
     }
 }
 
