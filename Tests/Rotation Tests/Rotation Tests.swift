@@ -22,7 +22,7 @@ extension `Rotation Tests` {
                 try Rotation<2, Double>.Plane(first: .primary, second: .primary, angle: .zero)
             }
             #expect(throws: Rotation<2, Double>.Error.invalidAxis) {
-                try Rotation<2, Double>.Plane(first: Axis.init(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: -1))), second: .secondary, angle: .zero)
+                try Rotation<2, Double>.Plane(first: Axis(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: -1))), second: .secondary, angle: .zero)
             }
             #expect(throws: Rotation<2, Double>.Error.nonfiniteAngle) {
                 try Rotation<2, Double>.Plane(first: .primary, second: .secondary, angle: Angle.Radian.Value(_unchecked: .infinity))

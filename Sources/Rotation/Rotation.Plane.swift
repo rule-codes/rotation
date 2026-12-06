@@ -42,7 +42,7 @@ extension Rotation.Plane: Sendable where Scalar: Sendable {}
             let first = try c.decode(Int.self, forKey: .first)
             let second = try c.decode(Int.self, forKey: .second)
             let angle = try c.decode(Scalar.self, forKey: .angle)
-            do { try self.init(first: Axis.init(Ordinal(UInt(bitPattern: first))), second: Axis.init(Ordinal(UInt(bitPattern: second))), angle: Angle.Radian.Value(_unchecked: angle)) } catch {
+            do { try self.init(first: Axis(Ordinal(UInt(bitPattern: first))), second: Axis(Ordinal(UInt(bitPattern: second))), angle: Angle.Radian.Value(_unchecked: angle)) } catch {
                 throw DecodingError.dataCorrupted(
                     .init(
                         codingPath: decoder.codingPath,

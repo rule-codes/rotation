@@ -9,9 +9,9 @@ extension `Rotation Boundary Tests` {
         @Test
         func `the axis one past the last dimension is rejected and the last one is accepted`() throws {
             #expect(throws: Rotation<2, Double>.Error.invalidAxis) {
-                try Rotation<2, Double>.Plane(first: .primary, second: Axis.init(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
+                try Rotation<2, Double>.Plane(first: .primary, second: Axis(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
             }
-            let plane = try Rotation<3, Double>.Plane(first: .primary, second: Axis.init(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
+            let plane = try Rotation<3, Double>.Plane(first: .primary, second: Axis(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
             #expect(plane.second.underlying == 2)
         }
 
