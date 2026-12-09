@@ -1,6 +1,6 @@
 # rotation
 
-Use this package to describe a rotation in N dimensions without evaluating it: an ordered list of rotations, each in a plane spanned by two coordinate axes. It records the steps, can compose and invert them, and stores them exactly. It never multiplies them out. Start from `Rotation<N, Scalar>` and build its steps as `Rotation<N, Scalar>.Plane`. If you need the rotation as a matrix of numbers, use swift-symmetry instead, which stores a rotation as its matrix.
+Use this package to describe a rotation in N dimensions without evaluating it: an ordered list of rotations, each in a plane spanned by two coordinate axes. It records the steps, can compose and invert them, and stores them exactly. It never multiplies them out. Start from `Rotation<N, Scalar>` and build its steps as `Rotation<N, Scalar>.Plane`. If you need the rotation as a matrix of numbers, use symmetry instead, which stores a rotation as its matrix.
 
 ## Laws
 
