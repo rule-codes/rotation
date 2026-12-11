@@ -2,7 +2,7 @@ public import Angle
 public import Axis
 
 extension Rotation {
-    public struct Plane {
+    @frozen public struct Plane {
         public let first: Axis<N>
         public let second: Axis<N>
         public let angle: Angle.Radian.Value<Scalar>

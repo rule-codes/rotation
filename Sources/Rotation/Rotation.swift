@@ -1,4 +1,4 @@
-public struct Rotation<let N: Int, Scalar: BinaryFloatingPoint> {
+@frozen public struct Rotation<let N: Int, Scalar: BinaryFloatingPoint> {
     public let planes: [Plane]
     public init(planes: [Plane]) { self.planes = planes }
 }
