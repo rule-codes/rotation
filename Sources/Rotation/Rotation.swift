@@ -7,7 +7,16 @@ extension Rotation {
     public static var identity: Self { Self(planes: []) }
 
     public func followed(by other: Self) -> Self { Self(planes: planes + other.planes) }
-    public var inverse: Self { Self(planes: planes.reversed().map(\.inverse)) }
+    public var inverse: Self {
+        var inverted: [Plane] = []
+        inverted.reserveCapacity(planes.count)
+        var index = planes.endIndex
+        while index > planes.startIndex {
+            index -= 1
+            inverted.append(planes[index].inverse)
+        }
+        return Self(planes: inverted)
+    }
 }
 
 extension Rotation: Equatable {}
