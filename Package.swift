@@ -20,8 +20,7 @@ let package = Package(
         .testTarget(
             name: "Rotation Tests",
             dependencies: [
-                .target(name: "Rotation"),
-                .product(name: "Angle", package: "angle"),
+                .target(name: "Rotation")
             ]
         ),
     ],
