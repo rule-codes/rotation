@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Rotation/Rotation.swift inverse index",
+    "digest": "2a60559e26b781b6-1cd2b9dbc76cb842",
+    "claim": "safe",
+    "reason": "index starts at planes.endIndex, and the loop runs only while index > planes.startIndex and takes 1 off before it reads, so index is at least startIndex and below endIndex. planes is a let. The forms the tool can prove were slower for one plane: a loop over planes.indices.reversed() by 39%, one over planes.reversed() by 26% (medians of five).",
+    "writer": 10060
+  }
+]

@@ -11,6 +11,9 @@ extension `Rotation Boundary Tests` {
             #expect(throws: Rotation<2, Double>.Error.invalidAxis) {
                 try Rotation<2, Double>.Plane(first: .primary, second: Axis(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
             }
+            #expect(throws: Rotation<2, Double>.Error.invalidAxis) {
+                try Rotation<2, Double>.Plane(first: Axis(_unchecked: (), ordinal: Ordinal(2)), second: .primary, angle: .zero)
+            }
             let plane = try Rotation<3, Double>.Plane(first: .primary, second: Axis(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), angle: .zero)
             #expect(plane.second.underlying == 2)
         }

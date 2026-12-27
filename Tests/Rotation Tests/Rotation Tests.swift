@@ -49,5 +49,24 @@ extension `Rotation Tests` {
             }
         }
 
+        @Test(arguments: [
+            (#"{"first":-1,"second":0,"angle":1}"#, "first"),
+            (#"{"first":0,"second":2,"angle":1}"#, "second"),
+            (#"{"first":0,"second":9223372036854775807,"angle":1}"#, "second"),
+            (#"{"first":0,"second":0,"angle":1}"#, "second"),
+            (#"{"first":0,"second":1,"angle":"inf"}"#, "angle"),
+        ])
+        func `A decoding error names the value that makes no plane`(_ json: String, _ key: String) throws {
+            let decoder = JSONDecoder()
+            decoder.nonConformingFloatDecodingStrategy = .convertFromString(positiveInfinity: "inf", negativeInfinity: "-inf", nan: "nan")
+            let error = try #require(throws: DecodingError.self) {
+                try decoder.decode(Rotation<2, Double>.Plane.self, from: Data(json.utf8))
+            }
+            guard case .dataCorrupted(let context) = error else {
+                Issue.record(error)
+                return
+            }
+            #expect(context.codingPath.map(\.stringValue) == [key])
+        }
     }
 }

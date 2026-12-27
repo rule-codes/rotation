@@ -39,15 +39,16 @@ extension Rotation.Plane: Sendable where Scalar: Sendable {}
     extension Rotation.Plane: Decodable where Scalar: Decodable {
         public init(from decoder: any Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
-            let first = try c.decode(Int.self, forKey: .first)
-            let second = try c.decode(Int.self, forKey: .second)
+            let first = try c.decode(Axis<N>.self, forKey: .first)
+            let second = try c.decode(Axis<N>.self, forKey: .second)
             let angle = try c.decode(Scalar.self, forKey: .angle)
-            do { try self.init(first: Axis(Ordinal(UInt(bitPattern: first))), second: Axis(Ordinal(UInt(bitPattern: second))), angle: Angle.Radian.Value(_unchecked: angle)) } catch {
-                throw DecodingError.dataCorrupted(
-                    .init(
-                        codingPath: decoder.codingPath,
-                        debugDescription: "A rotation plane requires distinct valid axes and a finite angle"
-                    )
+            do throws(Rotation.Error) {
+                try self.init(first: first, second: second, angle: Angle.Radian.Value(_unchecked: angle))
+            } catch {
+                throw DecodingError.dataCorruptedError(
+                    forKey: error == .nonfiniteAngle ? .angle : .second,
+                    in: c,
+                    debugDescription: "A rotation plane requires distinct axes and a finite angle"
                 )
             }
         }
